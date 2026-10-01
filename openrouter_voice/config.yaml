@@ -1,0 +1,30 @@
+name: OpenRouter Voice (Wyoming)
+version: "0.1.0"
+slug: openrouter_voice
+description: STT e TTS para o Assist usando a API do OpenRouter, via protocolo Wyoming
+url: https://github.com/SamuelFinatto/ha-addon-openrouter-voice
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: services
+ports:
+  10300/tcp: 10300
+ports_description:
+  10300/tcp: Wyoming (STT + TTS)
+options:
+  openrouter_api_key: ""
+  stt_model: openai/whisper-large-v3
+  tts_model: openai/gpt-4o-mini-tts-2025-12-15
+  tts_voices: alloy nova shimmer echo onyx fable
+  tts_speed: 1.0
+  languages: pt
+  log_level: INFO
+schema:
+  openrouter_api_key: password
+  stt_model: str
+  tts_model: str
+  tts_voices: str
+  tts_speed: float
+  languages: str
+  log_level: list(DEBUG|INFO|WARNING|ERROR)
