@@ -28,6 +28,9 @@ os.environ.update({
     "TTS_BACKEND": "OPENAI",
     "TTS_VOICES": str(opts["tts_voices"]),
     "TTS_SPEED": str(opts["tts_speed"]),
+    # A API de audio/speech do OpenRouter só aceita mp3 ou pcm (nao wav, que e o
+    # padrao do wyoming_openai). pcm tambem evita ter que parsear cabecalho wav.
+    "TTS_EXTRA_BODY": '{"response_format": "pcm"}',
 })
 
 print("Iniciando wyoming_openai -> OpenRouter (chave não é exibida nos logs)", flush=True)

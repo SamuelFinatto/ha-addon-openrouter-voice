@@ -1,5 +1,5 @@
 name: OpenRouter Voice (Wyoming)
-version: "0.1.0"
+version: "0.1.1"
 slug: openrouter_voice
 description: STT e TTS para o Assist usando a API do OpenRouter, via protocolo Wyoming
 url: https://github.com/SamuelFinatto/ha-addon-openrouter-voice
