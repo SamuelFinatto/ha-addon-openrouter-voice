@@ -12,8 +12,8 @@ para a API compatível com OpenAI de `/audio/transcriptions` e `/audio/speech`.
 |---|---|---|
 | `openrouter_api_key` | Sua chave de API do OpenRouter (https://openrouter.ai/keys). Obrigatória. | `""` |
 | `stt_model` | Modelo de transcrição (STT) a usar no OpenRouter. | `openai/whisper-large-v3` |
-| `tts_model` | Modelo de síntese de voz (TTS) a usar no OpenRouter. | `openai/gpt-4o-mini-tts-2025-12-15` |
-| `tts_voices` | Lista de vozes disponíveis para o TTS, separadas por espaço. | `alloy nova shimmer echo onyx fable` |
+| `tts_model` | Modelo de síntese de voz (TTS) a usar no OpenRouter. | `google/gemini-3.8-flash-tts` |
+| `tts_voices` | Lista de vozes disponíveis para o TTS, separadas por espaço. Precisam ser vozes válidas para o `tts_model` escolhido (cada modelo tem sua própria lista — veja `supported_voices` no comando de descoberta de modelos abaixo). | `Kore Puck Zephyr Charon Fenrir Leda` |
 | `tts_speed` | Velocidade da fala gerada (1.0 = normal). | `1.0` |
 | `languages` | Idioma(s) priorizado(s) para STT/TTS, separados por vírgula. | `pt` |
 | `log_level` | Nível de log do add-on (`DEBUG`, `INFO`, `WARNING`, `ERROR`). | `INFO` |
@@ -33,6 +33,11 @@ curl "https://openrouter.ai/api/v1/models?output_modalities=speech"
 ```
 
 Copie o `id` do modelo desejado para `stt_model` ou `tts_model` na configuração do add-on.
+
+Para TTS, cada modelo tem sua própria lista de vozes válidas — olha o campo
+`supported_voices` no JSON retornado para esse modelo e copie os nomes exatos para
+`tts_voices`. Usar um nome de voz de outro modelo (ex. vozes da OpenAI num modelo
+Google) resulta em erro 400 do provedor.
 
 ## Conectando ao Home Assistant
 

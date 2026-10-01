@@ -1,5 +1,5 @@
 name: OpenRouter Voice (Wyoming)
-version: "0.1.1"
+version: "0.1.2"
 slug: openrouter_voice
 description: STT e TTS para o Assist usando a API do OpenRouter, via protocolo Wyoming
 url: https://github.com/SamuelFinatto/ha-addon-openrouter-voice
@@ -15,8 +15,8 @@ ports_description:
 options:
   openrouter_api_key: ""
   stt_model: openai/whisper-large-v3
-  tts_model: openai/gpt-4o-mini-tts-2025-12-15
-  tts_voices: alloy nova shimmer echo onyx fable
+  tts_model: google/gemini-3.8-flash-tts
+  tts_voices: Kore Puck Zephyr Charon Fenrir Leda
   tts_speed: 1.0
   languages: pt
   log_level: INFO
