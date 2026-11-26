@@ -9,7 +9,23 @@ Com ele, seu Assist pode usar qualquer modelo de voz disponível no catálogo do
 OpenRouter (incluindo modelos OpenAI) como motor de STT/TTS, sem precisar rodar nada
 pesado localmente.
 
-## Como instalar
+## Configuração automática com o Claude Code
+
+Não quer fazer tudo à mão? O plugin
+[**claude-ha-voice-setup**](https://github.com/SamuelFinatto/claude-ha-voice-setup) para o
+[Claude Code](https://code.claude.com) monta o assistente de voz inteiro: instala e configura
+este add-on, a integração Wyoming, o agente de conversa do OpenRouter e o pipeline do Assist.
+Também prepara um Raspberry Pi com microfone e alto-falante USB como satélite de voz (Linux
+Voice Assistant ou Wyoming Satellite). O Claude roda os comandos sozinho, e você só cria as
+contas e as chaves e fala com o assistente nos testes.
+
+```
+/plugin marketplace add SamuelFinatto/claude-ha-voice-setup
+/plugin install ha-voice@ha-voice-setup
+/ha-voice:setup
+```
+
+## Como instalar (manual)
 
 1. No Home Assistant: **Configurações → Add-ons → Loja de add-ons**.
 2. Clique nos três pontos (⋮) no canto superior direito → **Repositórios**.
